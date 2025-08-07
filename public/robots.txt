@@ -28,8 +28,11 @@ tesQuestion->ExamInterface(time logic)->ExamEntry->ResultPage
 //insert data from questions.tsx into TestResult page then 
 
 
-
+now move to wipro section do not change logic or code outside it
+now in wipro add 32 question more in quantitative-aptitude, 28 more in logical-reasoning and 36 question more in verbal-ability without changing any logic outside this wipro data set and follow same pattern and give previous year question using vaild perfrom and explaination
 //to fix 
+
+change description before start the exam of everyone and align patten wise section
 Scroll Problem in TcsPages
 in contact us mail is not going
 in ExamInterface need to add type mcq and for coding code

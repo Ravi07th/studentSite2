@@ -22,6 +22,7 @@ const navigationItems = [
 const prepItems = [
   { id: 'mock', label: 'Mock Tests', icon: Play },
   { id: 'video', label: 'Video Lectures', icon: Play },
+  
 ];
 
 export default function Sidebar({ 
@@ -161,10 +162,15 @@ export default function Sidebar({
 
         {/* Apply for Jobs */}
         <div className="pt-6">
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
-            <Briefcase className="w-4 h-4" />
-            Apply For Jobs
-          </button>
+          <a
+  href={company.link}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+>
+  <Briefcase className="w-4 h-4" />
+  Apply for Jobs
+</a>
         </div>
       </div>
     </div>

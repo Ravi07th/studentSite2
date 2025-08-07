@@ -39,7 +39,7 @@ export const CategoryCard = ({ category, onStartTest }: CategoryCardProps) => {
   };
 
   return (
-    
+    <>
     <Card className={`group cursor-pointer transition-all duration-300 hover:scale-105 bg-gradient-card ${getColorClasses(category.color)} animate-fadeIn`}> 
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
@@ -94,5 +94,23 @@ export const CategoryCard = ({ category, onStartTest }: CategoryCardProps) => {
       </CardContent>
     </Card>
     
+    {/* New section */}
+    
+    
+    </>
   );
 };
+
+interface CategoryCardProps2 {
+  category2: Category;
+  onStartTest: (categoryId: string, mode: 'practice' | 'test') => void;
+}
+export const Category2Card = ({ category2, onStartTest }: CategoryCardProps2) => {
+  return(
+    <>
+    <div className="group cursor-pointer transition-all duration-300 hover:scale-105 bg-gradient-card animate-fadeIn">
+      <h1>{category2.name}</h1>
+    </div>
+    </>
+  )
+}

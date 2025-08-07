@@ -2,25 +2,37 @@ import { generalAptitudeQuestions } from './generalAptitude';
 import { arithmeticAptitudeQuestions } from './arithmeticAptitudeQuestions';
 import { verbalReasoningQuestions } from './verbalReasoning';
 import { englishComprehensionQuestions } from './englishComprehension';
+// 1. Import your agesData (core age-related questions)
+import { agesData } from './arithmetic_data/agesQuestion';
+import { averageData } from './arithmetic_data/averageQuestion';
 
-export const trendingCategories: Category[] = [
-  {
-    id: 'placement-test',
-    name: 'Placement Test',
-    description: 'Comprehensive test with questions from multiple sections (90 questions, 120 mins)',
-    icon: '🏆',
-    color: 'secondary',
-    totalQuestions: 90
-  },
-  {
-    id: 'placement-test2',
-    name: 'Placement Test2',
-    description: 'Comprehensive test with questions from multiple sections (90 questions, 120 mins)',
-    icon: '🏆',
-    color: 'secondary',
-    totalQuestions: 90
-  },
-]
+// export const trendingCategories: Category[] = [
+//   {
+//     id: 'placement-test',
+//     name: 'Placement Test',
+//     description: 'Comprehensive test with questions from multiple sections (90 questions, 120 mins)',
+//     icon: '🏆',
+//     color: 'secondary',
+//     totalQuestions: 90
+//   },
+//   {
+//     id: 'placement-test2',
+//     name: 'Placement Test2',
+//     description: 'Comprehensive test with questions from multiple sections (90 questions, 120 mins)',
+//     icon: '🏆',
+//     color: 'secondary',
+//     totalQuestions: 90
+//   },
+//   //new ones
+//    {
+//     id: 'ages-questions',          // New category id
+//     name: 'Ages & Work/Time',      // Example name
+//     description: 'Practice questions on ages, work/time, and related aptitude topics.',
+//     icon: '⏳',                    // Emoji or custom icon string
+//     color: 'info',                // Use a color from your theme, or 'secondary'
+//     totalQuestions: agesData.length  // Automatically set from data length
+//   }
+// ]
 export interface Question {
   id: string;
   question: string;
@@ -33,11 +45,25 @@ export interface Question {
 export interface Category {
   id: string;
   name: string;
-  description: string;
-  icon: string;
-  color: string;
-  totalQuestions: number;
+  quescategory1?: string;
+  quescategory2?: string;
+  quescategory3?: string;
+  quescategory4?: string;
+  pdf?: string;
+  description?: string;
+  icon?: string;
+  color?: string;
+  totalQuestions?: number;
   isPlacementTest?: boolean;
+}
+export interface Category2{
+  id: string;
+  name: string;
+  quescategory1?: string;
+  quescategory2?: string;
+  quescategory3?: string;
+  quescategory4?: string;
+
 }
 
 export const categories: Category[] = [
@@ -55,6 +81,35 @@ export const categories: Category[] = [
     description: 'Test your overall aptitude skills including basic mathematics, logical reasoning, and general knowledge.',
     icon: '🧠',
     color: 'primary',
+    totalQuestions: 240
+  },
+  //change 
+  {
+    id: 'ages-questions',
+    name: 'ages problem',
+    description: ' ages Mathematical problems involving numbers, percentages, ratios, and basic calculations.',
+    icon: '🔢',
+    pdf: "pdf/age.pdf",
+    color: 'secondary',
+    totalQuestions: 240
+  },
+  //change 
+  {
+    id: 'arithmetic_data',
+    name: 'Arithmetic data',
+    quescategory1: 'Percentage',
+    quescategory2: 'Ratio',
+    quescategory3: 'Profit & Loss',
+    quescategory4: 'ReadMore...'
+
+  },
+  //change
+  {
+    id: 'average-questions',
+    name: 'Average problem',
+    description: ' Average Mathematical problems involving numbers, percentages, ratios, and basic calculations.',
+    icon: '🔢',
+    color: 'secondary',
     totalQuestions: 240
   },
   {
@@ -114,6 +169,17 @@ export const categories: Category[] = [
     totalQuestions: 240
   }
 ];
+export const categories2: Category2[] = [
+{
+    id: 'arithmetic_data',
+    name: 'Arithmetic data',
+    quescategory1: 'Percentage',
+    quescategory2: 'Ratio',
+    quescategory3: 'Profit & Loss',
+    quescategory4: 'ReadMore...'
+
+  }
+];
 
 // Utility function to randomly select questions from a category
 export const getRandomQuestions = (categoryId: string, count: number = 60): Question[] => {
@@ -122,58 +188,62 @@ export const getRandomQuestions = (categoryId: string, count: number = 60): Ques
     const generalQuestions = questionBank['general-aptitude'] || [];
     const arithmeticQuestions = questionBank['arithmetic-aptitude'] || [];
     const verbalQuestions = questionBank['verbal-reasoning'] || [];
-    
+
     const shuffledGeneral = [...generalQuestions];
     for (let i = shuffledGeneral.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffledGeneral[i], shuffledGeneral[j]] = [shuffledGeneral[j], shuffledGeneral[i]];
     }
-    
+
     const shuffledArithmetic = [...arithmeticQuestions];
     for (let i = shuffledArithmetic.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffledArithmetic[i], shuffledArithmetic[j]] = [shuffledArithmetic[j], shuffledArithmetic[i]];
     }
-    
+
     const shuffledVerbal = [...verbalQuestions];
     for (let i = shuffledVerbal.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffledVerbal[i], shuffledVerbal[j]] = [shuffledVerbal[j], shuffledVerbal[i]];
     }
-    
+
     // Combine and shuffle all selected questions
     const allQuestions = [
       ...shuffledGeneral.slice(0, 30),
       ...shuffledArithmetic.slice(0, 30),
       ...shuffledVerbal.slice(0, 30)
     ];
-    
+
     for (let i = allQuestions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
     }
-    
+
     return allQuestions;
   }
-  
+
   const allQuestions = questionBank[categoryId] || [];
   if (allQuestions.length === 0) return [];
-  
+
   // If we have fewer questions than requested, return all available
   if (allQuestions.length <= count) return [...allQuestions];
-  
+
   // Fisher-Yates shuffle algorithm to randomly select questions
   const shuffled = [...allQuestions];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  
+
   return shuffled.slice(0, count);
 };
 
 // Question bank mapping
 export const questionBank: Record<string, Question[]> = {
+  //my change
+  'ages-questions': agesData,                      // <-- Added agesData here
+  'average-questions': averageData,          // <-- Added averageData here
+
   'general-aptitude': generalAptitudeQuestions,
   'arithmetic-aptitude': arithmeticAptitudeQuestions,
   'verbal-reasoning': verbalReasoningQuestions,
@@ -190,4 +260,12 @@ export const questionsByCategory = {
   "Arithmetic Aptitude": arithmeticAptitudeQuestions,
   "Verbal and Reasoning": verbalReasoningQuestions,
   "English Comprehension": englishComprehensionQuestions
+};
+export const categoriesSimpleMap = {
+  "General Aptitude": generalAptitudeQuestions,
+  "Arithmetic Aptitude": arithmeticAptitudeQuestions,
+  "Verbal and Reasoning": verbalReasoningQuestions,
+  // "English Comprehension": englishComprehension,
+  "Ages & Work/Time": agesData,         // <-- Adding here as well
+  "Average": averageData,
 };

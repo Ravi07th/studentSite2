@@ -22,11 +22,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { CategoryCard } from "@/components/CategoryCard";
 import { MCQTest } from "@/components/MCQTest";
-import { categories, trendingCategories } from "@/data/questions";
-import OverView from "./OverView";
+import { categories, categories2 } from "@/data/questions";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import CompanyLanding from "@/components/company_overview_ui/CompanyLanding";
 
 const ExamPrep = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -48,10 +48,11 @@ const ExamPrep = () => {
 
   const totalQuestions = categories.reduce((sum, cat) => sum + cat.totalQuestions, 0);
 
+  // Only this line changed: safe null checks in filter 
   const filteredCategories = categories.filter(
     (category) =>
-      category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchQuery.toLowerCase())
+      (category.name ?? "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (category.description ?? "").toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const carouselSettings = {
@@ -85,14 +86,19 @@ const ExamPrep = () => {
 
   if (selectedCategory) {
     return (
-      <MCQTest categoryId={selectedCategory} mode={testMode} onBack={handleBackToCategories} />
+      <MCQTest 
+        categoryId={selectedCategory} 
+        mode={testMode} 
+        onBack={handleBackToCategories} 
+      />
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <div className="min-h-screen  bg-background">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-indigo-950 via-purple-950 to-indigo-900 text-white px-6 md:py-20 md:px-12 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-indigo-950 via-purple-950 to-indigo-900 text-white py-10 overflow-hidden">
         {/* Particle Background */}
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(20)].map((_, i) => (
@@ -111,7 +117,7 @@ const ExamPrep = () => {
           ))}
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 items-center relative z-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1  items-center relative z-10">
           <GraduationCap className="w-20 h-20 mb-5 mx-auto text-yellow-500 animate-bounce-soft" />
           <div className="space-y-8 text-center">
             <h1 className="text-5xl lg:text-6xl font-extrabold leading-none tracking-tight">
@@ -144,8 +150,8 @@ const ExamPrep = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-card">
-        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <section className=" bg-card">
+        <div className="max-w-6xl mx-auto px-4 mt-10 mb-10 grid grid-cols-1 md:grid-cols-4 gap-6">
           <StatCard icon={<BookOpen />} value={`${totalQuestions}+`} label="Questions" />
           <StatCard icon={<Brain />} value="8" label="Categories" />
           <StatCard icon={<Clock />} value="60" label="Minutes/Test" />
@@ -160,18 +166,18 @@ const ExamPrep = () => {
               md:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
           style={{ maxHeight: "calc(100vh - 80px)" }}
         >
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-foreground">Categories</h2>
+          <div className="flex items-center text-cente justify-between mb-6">
+            <h2 className="text-xl font-bold  text-foreground">Questions</h2>
             <Button variant="ghost" className="md:hidden" onClick={() => setSidebarOpen(false)}>
               ✕
             </Button>
           </div>
           <div className="mb-4">
-            <Button variant="default" className="w-full justify-center text-lg py-3" onClick={() => handleStartTest("live-test", "test")}>
+            <Button variant="default" className="w-[250px] justify-center text-lg -ml-5" onClick={() => handleStartTest("live-test", "test")}>
               Start Preparation
             </Button>
           </div>
-          <div className="space-y-2 overflow-y-auto pr-2" style={{ maxHeight: "calc(100vh - 200px)" }}>
+          <div className="space-y-2 overflow-y-auto" style={{ maxHeight: "calc(100vh - 200px)" }}>
             {categories.map((cat) => (
               <Button
                 key={cat.id}
@@ -199,13 +205,13 @@ const ExamPrep = () => {
             <div className="flex justify-between">
               <div className="text-3xl font-bold">Start Preparation Now!</div>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-15 h-15" />
                 <Input
                   type="text"
                   placeholder="Search categories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 h-12 text-base"
+                  className="pl-10 h-12 w-[400px] text-blue-500 text-base"
                 />
               </div>
             </div>
@@ -275,7 +281,7 @@ const ExamPrep = () => {
                         className="w-10 h-10 object-contain mb-4"
                       />
                       <CardTitle className="text-lg font-bold text-center">
-                        Coginazant Exam
+                        Coginazant
                       </CardTitle>
                       <CardDescription className="text-center text-gray-600 mt-2">
                         Take a comprehensive notes for college students.
@@ -399,20 +405,24 @@ const ExamPrep = () => {
               )}
             </div>
           </div>
+          {/* <h1>{categories2.name}</h1> */}
         </section>
       </div>
 
       {/* companyOverview */}
       <div className="min-h-screen">
-        <OverView />
+       <CompanyLanding />
       </div>
 
       {/* Features */}
-      <div className="grid grid-cols-1 md:grid-cols-4 mx-10 gap-5 py-5">
+      
+    </div>
+    <div className="-mt-20">
+    <div className="grid grid-cols-1 md:grid-cols-4 mx-10 gap-5 py-5">
         {/* Timed Tests - Blue Theme */}
         <Card className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:-translate-y-2 border-2 border-blue-200 group">
           <CardHeader className="text-center pb-4">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-lg">
+            <div className="w-20 h-20 mx-auto mb-2 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-lg">
               <Clock className="w-10 h-10" />
             </div>
             <CardTitle className="text-xl font-bold text-center mb-3 group-hover:text-blue-600 transition-colors">
@@ -477,10 +487,10 @@ const ExamPrep = () => {
           </CardContent>
         </Card>
       </div>
-    </div>
+      </div>
+      </>
   );
 };
-
 // Subcomponents for cleanliness
 const StatCard = ({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) => (
   <Card className="text-center bg-white shadow-md">

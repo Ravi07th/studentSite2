@@ -1,7 +1,7 @@
 export interface Company {
   id: string;
   name: string;
-  // link: string;
+  link?: string;
   fullName: string;
   type: string;
   logo?: string;
@@ -75,6 +75,8 @@ export const companies: Company[] = [
     id: 'tcs',
     name: 'TCS',
     fullName: 'Tata Consultancy Services',
+    link:'https://www.tcs.com/careers',
+    logo: 'public/images/tcs.jpg',
     type: 'IT Services',
     primaryColor: '37 99 235',
     sections: {
@@ -190,6 +192,8 @@ export const companies: Company[] = [
     id: 'accenture',
     name: 'Accenture',
     fullName: 'Accenture Private Limited',
+    link:'https://www.accenture.com/in-en/careers/jobsearch',
+    logo: 'public/images/accenture.png',
     type: 'IT Services',
     primaryColor: '147 51 234',
     sections: {
@@ -324,6 +328,8 @@ export const companies: Company[] = [
     name: 'Cognizant',
     fullName: 'Cognizant Technology Solutions Corporation',
     type: 'IT Services and Consulting',
+    link:'https://careers.cognizant.com/india-en/jobs/',
+    logo: 'public/images/cognizant.png',
     primaryColor: '16 185 129',
     sections: {
       overview: {
@@ -439,6 +445,8 @@ export const companies: Company[] = [
     id: 'capgemini',
     name: 'Capgemini',
     fullName: 'Capgemini Technology Services',
+    link:'https://www.capgemini.com/careers/join-capgemini/job-search/?size=15',
+    logo:'public/images/capgemini.jpg',
     type: 'IT Consulting and Services',
     primaryColor: '59 130 246',
     sections: {
